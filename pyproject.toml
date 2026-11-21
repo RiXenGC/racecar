@@ -1,0 +1,24 @@
+[project]
+name = "racecar"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "gymnasium>=1.2.2",
+    "metadrive-simulator",
+    "numpy>=2.5.5",
+    "ray[rllib]>=2.60.0",
+    "stable-baselines3>=2.9.2",
+    "tensorboard>=2.21.0",
+    "torch>=2.15.0",
+]
+
+[tool.uv.sources]
+metadrive-simulator = { path = "metadrive", editable = true }
+
+[dependency-groups]
+dev = [
+    "imageio-ffmpeg>=0.8.1",
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.17.2",
+    "pytest>=9.2.0",
+]
