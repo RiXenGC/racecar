@@ -5,13 +5,22 @@ from ray.rllib.env.multi_agent_env import MultiAgentEnv
 
 
 def deterministic_actions(algorithm, observations, policy_id="shared_policy"):
+    
     module = algorithm.get_module(policy_id)
     agent_ids = list(observations)
     batch = torch.from_numpy(np.stack([observations[agent_id] for agent_id in agent_ids]))
-    output = module.forward_inference({"obs": batch})
-    distribution = module.get_inference_action_dist_cls().from_logits(output["action_dist_inputs"])
-    actions = distribution.to_deterministic().sample().cpu().numpy()
-    return dict(zip(agent_ids, actions))
+    
+    with torch.no_grad():
+        output = module.forward_inference({"obs": batch})
+        if "actions" in output:
+            actions = output["actions"]
+        elif "q_values" in output:
+            actions = output["q_values"].argmax(dim=-1)
+        else:
+            distribution = module.get_inference_action_dist_cls().from_logits(output["action_dist_inputs"])
+            actions = distribution.to_deterministic().sample()
+            
+    return dict(zip(agent_ids, actions.cpu().numpy()))
 
 
 class RLlibRoundaboutEnv(MultiAgentRoundaboutEnv, MultiAgentEnv):
@@ -32,6 +41,7 @@ class RLlibRoundaboutEnv(MultiAgentRoundaboutEnv, MultiAgentEnv):
 
 
 class RLlibBottleneckEnv(MultiAgentBottleneckEnv, MultiAgentEnv):
+    
     def __init__(self, config=None):
         config = dict(config or {})
         config.setdefault("allow_respawn", False)

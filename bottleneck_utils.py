@@ -1,7 +1,18 @@
 import copy
 
 
-def bottleneck_config(num_agents=3, traffic_density=0.05, agent_policy=None, use_render=False):
+def bottleneck_config(
+    num_agents=3,
+    traffic_density=0.05,
+    agent_policy=None,
+    use_render=False,
+    discrete_action=False,
+    bottle_lane_num=4,
+    neck_lane_num=1,
+    neck_length=20,
+    exit_length=60,
+    spawn_roads=None,
+):
     config = {
         "num_agents": num_agents,
         "start_seed": 5,
@@ -16,13 +27,17 @@ def bottleneck_config(num_agents=3, traffic_density=0.05, agent_policy=None, use
         "truncate_as_terminate": True,
         "decision_repeat": 5,
         "physics_world_step_size": 0.02,
+        "discrete_action": discrete_action,
+        "use_multi_discrete": False,
+        "discrete_steering_dim": 3,
+        "discrete_throttle_dim": 3,
         "use_render": use_render,
         "log_level": 50,
         "map_config": {
-            "exit_length": 60,
-            "bottle_lane_num": 4,
-            "neck_lane_num": 1,
-            "neck_length": 20,
+            "exit_length": exit_length,
+            "bottle_lane_num": bottle_lane_num,
+            "neck_lane_num": neck_lane_num,
+            "neck_length": neck_length,
         },
         "vehicle_config": {
             "vehicle_model": "static_default",
@@ -33,6 +48,8 @@ def bottleneck_config(num_agents=3, traffic_density=0.05, agent_policy=None, use
     }
     if agent_policy is not None:
         config["agent_policy"] = agent_policy
+    if spawn_roads is not None:
+        config["spawn_roads"] = spawn_roads
     return config
 
 
