@@ -53,6 +53,8 @@ def build_algorithm_config(name, env_config, train_batch_size=256, seed=5, num_g
         )
         
     elif name == "SAC":
+        env_config = dict(env_config)
+        env_config["discrete_action"] = True
         config = (
             SACConfig()
             .environment("BottleneckRLlib", env_config=env_config)
@@ -66,8 +68,10 @@ def build_algorithm_config(name, env_config, train_batch_size=256, seed=5, num_g
                 train_batch_size_per_learner=train_batch_size,
                 num_steps_sampled_before_learning_starts=500,
                 tau=0.005,
-                target_entropy="auto",
-                actor_lr=3e-4,
+                target_entropy=0.5,
+                initial_alpha=0.05,
+                alpha_lr=1e-4,
+                actor_lr=1e-5,
                 critic_lr=3e-4,
                 replay_buffer_config={
                     "type": "MultiAgentEpisodeReplayBuffer",

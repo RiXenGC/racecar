@@ -12,6 +12,10 @@ def bottleneck_config(
     neck_length=20,
     exit_length=60,
     spawn_roads=None,
+    use_lateral_reward=True,
+    driving_reward=1.0,
+    speed_reward=0.5,
+    success_reward=50.0,
 ):
     config = {
         "num_agents": num_agents,
@@ -24,6 +28,10 @@ def bottleneck_config(
         "crash_done": True,
         "out_of_road_done": True,
         "cross_yellow_line_done": True,
+        "use_lateral_reward": use_lateral_reward,
+        "driving_reward": driving_reward,
+        "speed_reward": speed_reward,
+        "success_reward": success_reward,
         "truncate_as_terminate": True,
         "decision_repeat": 5,
         "physics_world_step_size": 0.02,
