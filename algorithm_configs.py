@@ -69,6 +69,10 @@ def build_algorithm_config(name, env_config, train_batch_size=256, seed=5, num_g
                 target_entropy="auto",
                 actor_lr=3e-4,
                 critic_lr=3e-4,
+                replay_buffer_config={
+                    "type": "MultiAgentEpisodeReplayBuffer",
+                    "capacity": 50000,
+                },
             )
         )
         

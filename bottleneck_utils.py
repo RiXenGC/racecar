@@ -2,7 +2,7 @@ import copy
 
 
 def bottleneck_config(
-    num_agents=3,
+    num_agents=10,
     traffic_density=0.05,
     agent_policy=None,
     use_render=False,
